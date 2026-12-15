@@ -2,6 +2,7 @@
   "name": "dshdive",
   "version": "0.3.0",
   "description": "DSHdive 0.3.0 · DSH 原生会话面板与只读桌面观察预览",
+  "license": "MIT",
   "type": "module",
   "main": "./src/host.js",
   "exports": {
