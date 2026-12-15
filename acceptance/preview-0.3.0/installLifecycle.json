@@ -1,0 +1,11 @@
+{
+  "dshVersion": "0.3.0-rc.2",
+  "tarball": "dshdive-0.3.0.tgz",
+  "packageSha256": "8e72298839ffeaabb9fe8c80f157d6983fea8f6bff40a634ec71bb8dd8752c16",
+  "install": true,
+  "enable": true,
+  "uninstall": true,
+  "absentAfterRemove": true,
+  "disableConfigured": true,
+  "enableRestored": true
+}

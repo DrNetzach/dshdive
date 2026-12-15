@@ -1,0 +1,59 @@
+{
+  "name": "dshdive",
+  "version": "0.3.0",
+  "description": "DSHdive 0.3.0 · DSH 原生会话面板与只读桌面观察预览",
+  "type": "module",
+  "main": "./src/host.js",
+  "exports": {
+    ".": "./src/host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "src/",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "docs/SAFETY.md",
+    "docs/DSH_INTEGRATION_AUDIT.md",
+    "docs/VERIFICATION.md"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": "0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-session-panel"
+      ]
+    }
+  },
+  "dependencies": {
+    "zod": "4.6.6"
+  },
+  "bundleDependencies": [
+    "zod"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node scripts/bench.mjs",
+    "smoke": "node scripts/host-smoke.mjs",
+    "smoke:native": "node scripts/host-smoke.mjs --native",
+    "smoke:ui": "node scripts/ui-smoke.mjs",
+    "accept:m1": "node scripts/m1-e2e.mjs --fixture",
+    "pack:bundle": "node scripts/pack-bundle.mjs",
+    "verify": "node scripts/verify-all.mjs",
+    "verify:preview": "node scripts/verify-all.mjs --preview",
+    "smoke:panel": "node scripts/ui-smoke.mjs --offline"
+  }
+}

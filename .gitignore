@@ -1,0 +1,10 @@
+node_modules/
+.lab/
+dist/
+*.tgz
+*.zip
+*.log
+.env
+.env.*
+# 本机历史验收记录（含本机绝对路径），不随源码分发
+acceptance/latest-run/

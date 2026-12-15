@@ -1,0 +1,88 @@
+{
+  "package": "dshdive@0.3.0",
+  "tarball": "dshdive-0.3.0.tgz",
+  "bytes": 1184724,
+  "files": 856,
+  "sha256": "8e72298839ffeaabb9fe8c80f157d6983fea8f6bff40a634ec71bb8dd8752c16"
+}
+✔ GlobalStopWatcher cleanly reports disabled state when disabled by config (1.0379ms)
+✔ DesktopLeaseManager enforces single-session exclusion, fencing epochs, and TTL expiry (68.2093ms)
+✔ DesktopLeaseManager enforces cross-process mutual exclusion and dead-PID takeover (1272.5546ms)
+✔ verifyEvidence validates complete manifests and rejects tampered traces or wrong package SHA (89.8756ms)
+✔ projection folds CUA calls, screenshots, verification, and never leaks secrets (10.0216ms)
+✔ projection rejects invalid screenshot refs, untrusted command errors, and handles turn/end (1.3116ms)
+✔ late screenshot, wrong app and wrong window cannot validate a click (3.8763ms)
+✔ target-specific resume, changed layout and stale pointers (0.9989ms)
+✔ unknown writes freeze until explicit recovery (1.3321ms)
+✔ released and expired epochs stay fenced including after a successor (62.9699ms)
+✔ manual control and uncertain cleanup freeze other Hosts (35.8549ms)
+✔ stop, pause and disconnect deny task/steer and do not cancel unrelated agents (67.303ms)
+✔ local owner only, ticket binding, expiry, pulse loss and reconnect (1.6189ms)
+✔ readonly build and damaged control file fail closed (6.4431ms)
+✔ binding uses only fresh observations from this session and blocks a different window (0.8248ms)
+✔ release entry: local control route, session guard, ticket reuse, disconnection and unload (42.2354ms)
+✔ in-flight cleanup keeps the lease until input settlement, including concurrent steer and stop (34.1912ms)
+✔ SessionBrakes degrades to read-only when globalStop is unavailable (4.5569ms)
+✔ SessionBrakes blocks post-approval revocation, PTC nested calls, takeover, and requires re-observe on resume (68.5687ms)
+✔ SessionBrakes freezes on unknown stop settlement, supports safe steer, disconnect, and emergencyStopAll (264.3776ms)
+✔ SnapshotGuard serializes same-app dual-window getState reads and rejects stale window/snapshot actions (66.8136ms)
+✔ SnapshotGuard enforces single in-flight mutation, re-observe after invalidation, and verification (64.3441ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1776.113
+PASS · simulated DOM client assertions: 37 (layout and native browser not tested)
+PASS · DSH 0.3.0-rc.2 isolated Host, Client graph, Agent, commands, guard, locked read-only mode and projection
+[M1 E2E 1/4] Verifying real DSH CLI install/enable/remove lifecycle in isolated DSH_HOME...
+  PASS · DSH CLI add, dump-config, disable/re-enable patch, remove
+{
+  "workload": "simulated delays; no model or desktop throughput claims",
+  "iterations": 50,
+  "warmup": 10,
+  "projectionFold20Steps": {
+    "count": 50,
+    "p50Ms": 0.048,
+    "p95Ms": 0.082,
+    "maxMs": 0.941,
+    "avgMs": 0.069
+  },
+  "serialBaseline": {
+    "count": 50,
+    "p50Ms": 66.65,
+    "p95Ms": 68.961,
+    "maxMs": 69.359,
+    "avgMs": 66.582
+  },
+  "boundedPipeline": {
+    "count": 50,
+    "p50Ms": 33.344,
+    "p95Ms": 35.667,
+    "maxMs": 39.166,
+    "avgMs": 33.387
+  },
+  "stopGateClosure": {
+    "count": 50,
+    "p50Ms": 0.059,
+    "p95Ms": 0.109,
+    "maxMs": 0.142,
+    "avgMs": 0.066
+  },
+  "leaseAcquireRelease": {
+    "count": 50,
+    "p50Ms": 8.966,
+    "p95Ms": 12.871,
+    "maxMs": 13.335,
+    "avgMs": 9.369
+  },
+  "safetyGates": {
+    "staleDispatched": 0,
+    "postStopWrites": 0,
+    "unauthorizedCalls": 0
+  }
+}
+PREVIEW ONLY · installation, non-native tests and offline panel. M1 NOT certified.
+
